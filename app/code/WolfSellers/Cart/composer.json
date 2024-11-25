@@ -1,0 +1,26 @@
+{
+    "name": "wolfsellers/module-cart",
+    "description": "Custom Cart with uiComponents and async functionalities",
+    "version": "0.0.1",
+    "type": "magento2-module",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Jose Manuel Patino Gutierrez (JP)",
+            "email": "josemanuelpatino@wolfsellers.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "php": "^7.4 || ^8.0",
+        "magento/framework": "102.0.*"
+    },
+    "autoload": {
+        "psr-4": {
+            "WolfSellers\\Cart": ""
+        },
+        "files": [
+            "registration.php"
+        ]
+    }
+}

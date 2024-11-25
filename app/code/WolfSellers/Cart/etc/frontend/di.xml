@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="WolfSellers\Cart\ViewModel\uiCart">
+        <arguments>
+            <argument name="layoutProcessors" xsi:type="array">
+                <item name="layoutUiCart" xsi:type="object">WolfSellers\Cart\Block\Cart\LayoutProcessor</item>
+            </argument>
+            <argument name="serializer" xsi:type="object">Magento\Framework\Serialize\Serializer\JsonHexTag</argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,55 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// phpcs:disable Magento2.Templates.ThisInTemplate
+
+/**  @var $block Grid */
+use Magento\Checkout\Block\Cart\Grid;
+
+/** @var SecureHtmlRenderer $secureRenderer */
+use \Magento\Framework\View\Helper\SecureHtmlRenderer;
+
+/** @var $viewModel uiCart */
+use WolfSellers\Cart\ViewModel\uiCart;
+$viewModel = $block->getViewModel();
+?>
+
+<?= $block->getChildHtml('form_before') ?>
+
+<div id="uiCart" data-bind="scope:'uiCart'" class="uiCart-container">
+    <div id="uiCart-loader" data-role="checkout-loader" class="loading-mask" data-mage-init='{"checkoutLoader": {}}'>
+        <div class="loader">
+            <img src="<?= $block->escapeUrl($block->getViewFileUrl('images/loader-1.gif')) ?>"
+                 alt="<?= $block->escapeHtmlAttr(__('Loading...')) ?>">
+        </div>
+    </div>
+    <?= /* @noEscape */ $secureRenderer->renderStyleAsTag("position: absolute;", "#uiCart-loader img") ?>
+    <!-- ko template: getTemplate() --> <!-- /ko-->
+
+    <script type="text/x-magento-init">
+        {
+            "#uiCart": {
+                "Magento_Ui/js/core/app": <?= /* @noEscape */ $viewModel->getJsLayout($block->getData('jsLayout')); ?>
+        }
+    }
+    </script>
+    <?php $scriptString = <<<script
+        require([
+            'mage/url',
+            'Magento_Ui/js/block-loader'
+        ], function(url, blockLoader) {
+            blockLoader("{$block->escapeJs($block->escapeUrl($block->getViewFileUrl('images/loader-1.gif')))}");
+            return url.setBaseUrl('{$block->escapeJs($block->escapeUrl($block->getBaseUrl()))}');
+        })
+script;
+    ?>
+    <?= /* @noEscape */ $secureRenderer->renderTag('script', [], $scriptString, false) ?>
+</div>
+<?= $block->getChildHtml('checkout.cart.order.actions') ?>
+<?= $block->getChildHtml('shopping.cart.table.after') ?>
+
+
+

@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <referenceBlock name="checkout.cart">
+                <referenceContainer name="checkout.cart.items">
+                    <referenceContainer name="with-items">
+                        <referenceContainer name="checkout.cart.container">
+                            <block class="Magento\Checkout\Block\Cart\Grid" name="checkout.cart.form" as="cart-items" template="WolfSellers_Cart::cart/form.phtml" after="cart.summary">
+                                <arguments>
+                                    <argument name="view_model" xsi:type="object">WolfSellers\Cart\ViewModel\uiCart</argument>
+                                    <argument name="jsLayout" xsi:type="array">
+                                        <item name="components" xsi:type="array">
+                                            <item name="uiCart" xsi:type="array">
+                                                <item name="component" xsi:type="string">uiComponent</item>
+                                                <item name="displayArea" xsi:type="string">uiCart</item>
+                                                <item name="config" xsi:type="array">
+                                                    <item name="template" xsi:type="string">WolfSellers_Cart/uiCart</item>
+                                                </item>
+                                            </item>
+                                        </item>
+                                    </argument>
+                                </arguments>
+                            </block>
+                        </referenceContainer>
+                    </referenceContainer>
+                </referenceContainer>
+            </referenceBlock>
+        </referenceContainer>
+    </body>
+</page>

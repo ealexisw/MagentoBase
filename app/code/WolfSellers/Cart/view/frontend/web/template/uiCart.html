@@ -1,0 +1,138 @@
+
+<div class="uiCartContent">
+
+    <!-- ko foreach: getRegion('simplifyCart') -->
+    <!-- ko template: getTemplate() --><!-- /ko -->
+    <!--/ko-->
+
+    <div class="cart">
+        <div class="table">
+            <div class="thehad-labels">
+                <div class="col-img">Producto(s)</div>
+                <div class="col-price">Precio</div>
+                <div class="col-qty">Cantidad</div>
+                <div class="col-total">Subtotal</div>
+            </div>
+
+            <!-- ko foreach: getRegion('itemDefault') -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+            <!--/ko-->
+        </div>
+    </div>
+
+</div>
+
+
+
+<style>
+    .cart{
+        width: 70%;
+        background: rgb(245 245 245);
+        margin: 5px !important;
+        border-radius: 30px;
+        display: flex;
+        padding: 20px;
+    }
+    .cart .table{
+        width: 100%;
+    }
+    .cart .table .thehad-labels{
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .row-product {
+        border: 1px solid #434343;
+        margin: 5px;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .row-product .info-product{
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .col-img.data-product-container {
+        display: flex;
+    }
+
+    .row-tables-infocant{
+        display: flex;
+        margin-top: 40px;
+        gap: 20px;
+    }
+
+    .row-tables-caracteristicas{
+        display: flex;
+        margin-top: 40px;
+        gap: 20px;
+    }
+
+    .sku{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .table{
+        display: table;
+    }
+
+
+    .heading{
+        display: table-row;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .row{
+        display: table-row;
+    }
+
+    .cell{
+        display: table-cell;
+        border: solid;
+        border-width: thin;
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    @font-face {
+        font-family: 'Shopper';
+        src: url('http://www.shopperfont.com/font/Shopper-Std.ttf');
+    }
+
+    img {
+        max-width: 9em;
+        width: 100%;
+        overflow: hidden;
+        margin-right: 1em;
+    }
+
+    @media screen and (max-width: 768px){
+
+        .row-product .info-product .data-product-container{
+            width: 100%;
+        }
+
+        .col-price,.col-qty,.col-total{
+            width: 33.33333%;
+        }
+
+        .row-tables-infocant{
+            display: block;
+        }
+        .row-tables-infocant .table{
+            margin-bottom: 15px;
+        }
+        .row-tables-caracteristicas{
+            display: block;
+        }
+        .row-tables-caracteristicas .table{
+            margin-bottom: 15px;
+        }
+    }
+
+</style>

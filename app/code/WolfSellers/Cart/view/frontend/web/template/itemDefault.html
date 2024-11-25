@@ -1,0 +1,179 @@
+<div class="row-product">
+    <div class="info-product">
+        <div class="col-img data-product-container">
+            <div class="img-product">
+                <img data-bind="attr: { src: itemData().thumbnail, alt: itemData().sku }"/>
+            </div>
+            <div class="data-product">
+                <span data-bind="text: itemData().name"></span>
+                <div class="sku">
+                    <span class="sku-laber" data-bind="text: 'SKU:'+ itemData().sku" ></span>
+                    <span class="serie-label">Serie: LOTUS50</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-price price-container" data-th="Price">
+            <div class="unit-price">
+                <span>Precio unitario</span>
+                <span class="price-unit" data-bind="text: '$MXN' + itemData().price" ></span>
+            </div>
+            <div class="unit-price-pref">
+                <span>Precio preferencial unitario</span>
+                <span class="price-pref">$MXN 0,000.00</span>
+            </div>
+        </div>
+
+        <div class="col-qty qty-container" data-th="Qty">
+            <!-- ko foreach: getRegion('quantityManager') -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+            <!--/ko-->
+        </div>
+
+        <div class="col-total total-subtotal" data-th="Subtotal">
+            <span class="subtotal">$MXN 0,000.00</span>
+            <span class="icon-trash"></span>
+        </div>
+    </div>
+
+    <div class="row-tables-infocant">
+        <div class="table">
+            <div class="heading">
+                <div class="cell">
+                    <span>Cantidad</span>
+                </div>
+                <div class="cell">
+                    <span>Disponibilidad estimada</span>
+                </div>
+                <div class="cell">
+                    <span>Cedis</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="cell">
+                    <span>2 spanZA</span>
+                </div>
+                <div class="cell">
+                    <span>Fecha spanor definir</span>
+                </div>
+                <div class="cell">
+                    <span>Allende, Nuevo León</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="cell">
+                    <span>2 spanZA</span>
+                </div>
+                <div class="cell">
+                    <span>Fecha spanor definir</span>
+                </div>
+                <div class="cell">
+                    <span>Allende, Nuevo León</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="table">
+            <div class="heading">
+                <div class="cell">
+                    <span>Descuentos cliente</span>
+                </div>
+                <div class="cell">
+                    <span></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="cell">
+                    <span>50%</span>
+                </div>
+                <div class="cell">
+                    <span>Descuento adicional</span>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="cell">
+                    <span>50%</span>
+                </div>
+                <div class="cell">
+                    <span>Descuento adicional</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row-tables-caracteristicas">
+        <div class="table">
+            <div class="heading">
+                <div class="cell">
+                    <span>Cantidad</span>
+                </div>
+                <div class="cell">
+                    <span>Disponibilidad estimada</span>
+                </div>
+                <div class="cell">
+                    <span>Cedis</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="cell">
+                    <span>2 spanZA</span>
+                </div>
+                <div class="cell">
+                    <span>Fecha spanor definir</span>
+                </div>
+                <div class="cell">
+                    <span>Allende, Nuevo León</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="cell">
+                    <span>2 spanZA</span>
+                </div>
+                <div class="cell">
+                    <span>Fecha spanor definir</span>
+                </div>
+                <div class="cell">
+                    <span>Allende, Nuevo León</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="table">
+            <div class="heading">
+                <div class="cell">
+                    <span>Descuentos cliente</span>
+                </div>
+                <div class="cell">
+                    <span></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="cell">
+                    <span>50%</span>
+                </div>
+                <div class="cell">
+                    <span>Descuento adicional</span>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="cell">
+                    <span>50%</span>
+                </div>
+                <div class="cell">
+                    <span>Descuento adicional</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="container-promo">
+        <div class="info-promo">
+            <span>Es producto aplica para promoción</span>
+            <button>Ver promoción</button>
+        </div>
+    </div>
+</div>
