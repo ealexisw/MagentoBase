@@ -1,0 +1,32 @@
+<!--
+/**
+ * JP.
+ * uiComponent for address select and address selected.
+ */
+-->
+<div class="field field-select-shipping">
+    <label class="label" attr="for: 'addressList'"><span data-bind="i18n: 'Shipping Address'"></span></label>
+    <div class="control" data-bind="if: (addressOptions.length > 1)">
+        <select class="select" name="shipping_address_id" data-bind="
+        attr:{
+         id: 'addressList',
+        },
+        options: addressOptions,
+        optionsText: addressOptionsText,
+        value: selectedAddress,
+        event: {change: onAddressChange(selectedAddress())};
+    "></select>
+    </div>
+</div>
+
+<!-- ko if: (true)-->
+<div class="field addresses">
+    <div class="control">
+        <div class="shipping-address-items">
+            <!-- ko foreach: { data: elems, as: 'element' } -->
+            <!-- ko template: element.getTemplate() --><!-- /ko -->
+            <!-- /ko -->
+        </div>
+    </div>
+</div>
+<!-- /ko -->

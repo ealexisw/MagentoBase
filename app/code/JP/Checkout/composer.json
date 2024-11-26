@@ -1,0 +1,26 @@
+{
+    "name": "jp/module-checkout",
+    "description": "Custom addressList with uiComponents for onepage Checkout",
+    "version": "0.9.1",
+    "type": "magento2-module",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Jose Manuel Patino Gutierrez (JP)",
+            "email": "patinogutierrez@icloud.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "php": "^7.4 || ^8.0",
+        "magento/framework": "102.0.*"
+    },
+    "autoload": {
+        "psr-4": {
+            "WolfSellers\\Checkout": ""
+        },
+        "files": [
+            "registration.php"
+        ]
+    }
+}
