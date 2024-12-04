@@ -4,6 +4,7 @@
  * uiComponent for address select and address selected.
  */
 -->
+<!-- ko if: (visible)-->
 <div class="field field-select-shipping">
     <label class="label" attr="for: 'addressList'"><span data-bind="i18n: 'Shipping Address'"></span></label>
     <div class="control" data-bind="if: (addressOptions.length > 1)">
@@ -19,7 +20,6 @@
     </div>
 </div>
 
-<!-- ko if: (true)-->
 <div class="field addresses">
     <div class="control">
         <div class="shipping-address-items">

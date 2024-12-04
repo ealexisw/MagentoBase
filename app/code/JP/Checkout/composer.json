@@ -1,7 +1,7 @@
 {
     "name": "jp/module-checkout",
     "description": "Custom addressList with uiComponents for onepage Checkout",
-    "version": "0.9.1",
+    "version": "1.0.0",
     "type": "magento2-module",
     "license": "proprietary",
     "authors": [

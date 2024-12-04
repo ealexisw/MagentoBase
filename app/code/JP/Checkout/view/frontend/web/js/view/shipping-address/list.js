@@ -36,6 +36,7 @@ define([
         addressDefaultIndex = addressOptions.findIndex(function (address) {
             return address.isDefaultShipping();
         });
+
     var defaultRendererTemplate = {
         parent: '${ $.$data.parentName }',
         name: '${ $.$data.name }',
@@ -59,13 +60,10 @@ define([
                 isNewAddressAdded: '${ $.parentName }:isNewAddressAdded'
             }
         },
+        /** @inheritdoc */
         initialize: function () {
             this._super();
             quote.shippingAddress.subscribe(function (address) {
-                /*if (this.elems().length >= 1){
-                    this.elems([]);
-                    this.rendererComponents = {};
-                }*/
                 this.createRendererComponent(address);
             }, this);
 
@@ -77,7 +75,6 @@ define([
         initConfig: function () {
             this._super();
             this.addressOptions.push(newAddressOption);
-            //shipping.isNewAddressAdded(false);
             this.rendererComponents = {};
             return this;
         },
@@ -93,7 +90,7 @@ define([
                     isAddressSelected: false,
                     isNewAddressAdded: false
                 });
-
+            this.isNewAddressAdded(false);
             return this;
         },
         /**
@@ -119,6 +116,9 @@ define([
                 checkoutData.setSelectedShippingAddress(address.getKey());
             }
         },
+        /**
+         * @param addressSelected
+         */
         createRendererComponent: function (addressSelected) {
             var rendererTemplate, templateData, rendererComponent;
             $.each(this.rendererComponents, function (index, component) {
@@ -140,6 +140,7 @@ define([
                 utils.extend(
                     rendererComponent,
                     {
+                        template: 'JP_Checkout/shipping-address/address-renderer/default',
                         address: ko.observable(addressSelected),
                         visible: ko.observable(true)
                     }
